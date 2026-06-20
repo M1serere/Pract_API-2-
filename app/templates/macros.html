@@ -1,0 +1,49 @@
+{% macro render_table(title, headers, rows) %}
+  <h2>{{ title }}</h2>
+  <table>
+    <thead>
+      <tr>
+        {% for header in headers %}
+          <th>{{ header }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          {% for item in row %}
+            <td>{{ item }}</td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endmacro %}
+
+{% macro render_stats_table(title, headers, rows) %}
+  <h2>{{ title }}</h2>
+  <table class="stats-table">
+    <thead>
+      <tr>
+        {% for header in headers %}
+          <th>{{ header }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          {% for item in row %}
+            <td>
+              {% if item is number %}
+                {{ "%.2f"|format(item) if item % 1 != 0 else item }}
+              {% else %}
+                {{ item }}
+              {% endif %}
+            </td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endmacro %}

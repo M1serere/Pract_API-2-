@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css')}}">
+  <title>Продажи шоколада</title>
+</head>
+
+<body>
+  <h1>Продажи шоколада</h1>
+
+  <nav class="navigation">
+    <h3>Навигация</h3>
+    <ul>
+      <li><a href="#section-reference">Справочная информация</a>
+        <ul>
+          <li><a href="#table-brands">Таблица брендов</a></li>
+          <li><a href="#table-categories">Таблица категорий</a></li>
+          <li><a href="#table-products">Таблица товаров</a></li>
+        </ul>
+      </li>
+      <li><a href="#section-statistics">Статистическая информация</a>
+        <ul>
+          <li><a href="#query-related-filtered">Связанные таблицы: фильтрация и сортировка</a></li>
+          <li><a href="#query-related-calculated">Связанные таблицы: вычисления по строкам</a></li>
+          <li><a href="#query-grouped-aggregate">Группировка и агрегатные функции</a></li>
+          <li><a href="#query-grouped-filtered">Группировка с фильтрацией</a></li>
+          <li><a href="#query-cte">Вложенный запрос / табличное выражение</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  {% from 'macros.html' import render_table, render_stats_table %}
+
+  <div class="section" id="section-reference">
+    <h1>СПРАВОЧНАЯ ИНФОРМАЦИЯ</h1>
+    <div id="table-brands">
+      {{ render_table('Таблица брендов', brands_head, brands_body) }}
+    </div>
+    <div id="table-categories">
+      {{ render_table('Таблица категорий', categories_head, categories_body) }}
+    </div>
+    <div id="table-products">
+      {{ render_table('Таблица товаров', products_head, products_body) }}
+    </div>
+  </div>
+
+  <div class="section" id="section-statistics">
+    <h1>СТАТИСТИЧЕСКАЯ ИНФОРМАЦИЯ</h1>
+    <div id="query-related-filtered">
+      {{ render_stats_table('Запрос на выборку для связанных таблиц с фильтрацией и сортировкой. Сортировка по Dark, количество >=4', related_filtered_head, related_filtered_body) }}
+    </div>
+    <div id="query-related-calculated">
+      {{ render_stats_table('Запрос на выборку для связанных таблиц с вычислением по строкам', related_calculated_head, related_calculated_body) }}
+    </div>
+    <div id="query-grouped-aggregate">
+      {{ render_stats_table('Запрос на группировку данных и вычисление агрегатных функций', grouped_aggregate_head, grouped_aggregate_body) }}
+    </div>
+    <div id="query-grouped-filtered">
+      {{ render_stats_table('Запрос на группировку данных с фильтрацией по исходным записям таблицы и по сгруппированным значениям', grouped_filtered_head, grouped_filtered_body) }}
+    </div>
+    <div id="query-cte">
+      {{ render_stats_table('Запрос с вложенными запросами или табличными выражениями', cte_head, cte_body) }}
+    </div>
+  </div>
+
+  <div class="scroll-top">
+    <a href="#" class="btn-top">↑ В начало</a>
+  </div>
+
+</body>
+
+</html>
